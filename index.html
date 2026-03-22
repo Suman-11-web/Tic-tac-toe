@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>Epic Tic Tac Toe - Powered By Suman</title>
+  <link rel="stylesheet" href="style.css">
+  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@700;800;900&family=Orbitron:wght@700&display=swap" rel="stylesheet">
+</head>
+<body>
+
+  <div class="app-container">
+
+    <div id="splash-screen" class="splash">
+      <div class="flower-container">
+        <div class="petal"></div>
+        <div class="petal"></div>
+        <div class="petal"></div>
+        <div class="petal"></div>
+        <div class="center-core"></div>
+      </div>
+      <div class="typing-container">
+        <span class="typing-text">POWERED BY SUMAN</span>
+      </div>
+    </div>
+    
+    <div id="home-screen" class="screen">
+      <div class="logo-area">
+        <div class="logo-icon">
+          <span class="x-mark">X</span><span class="o-mark">O</span>
+        </div>
+        <h1>Tic-Tac-Toe</h1>
+      </div>
+      
+      <div class="menu-buttons">
+        <button class="btn-white" onclick="openSetup('solo')">
+          <span class="icon">👤</span> Play Solo
+        </button>
+        <button class="btn-white" onclick="openSetup('friend')">
+          <span class="icon">👥</span> Play with a friend
+        </button>
+      </div>
+
+      <a href="https://www.instagram.com/__suman._.007" target="_blank" class="social-link" style="margin-top: 25px;">
+        <svg viewBox="0 0 24 24" width="20" height="20" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round" class="insta-icon">
+          <rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect>
+          <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path>
+          <line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line>
+        </svg>
+        <span class="insta-text">__suman._.007</span>
+      </a>
+      
+      <button class="btn-gradient mt-auto" onclick="showScreen('about-screen')">About</button>
+    </div>
+
+    <div id="setup-screen" class="screen hidden">
+      <button class="icon-btn back-btn" onclick="showScreen('home-screen')">←</button>
+      <h2 id="setup-title">Game Setup</h2>
+      
+      <div class="setup-form">
+        <div class="input-group">
+          <label id="p1-label">Player 1 Name</label>
+          <input type="text" id="p1-name" placeholder="Enter Name" value="Player">
+        </div>
+        
+        <div class="input-group" id="p2-group">
+          <label>Player 2 Name</label>
+          <input type="text" id="p2-name" placeholder="Enter Name" value="Friend">
+        </div>
+
+        <div class="symbol-selection">
+          <label>Choose Your Symbol (P1):</label>
+          <div class="toggle-container">
+            <button id="choose-x" class="toggle-btn active" onclick="selectSymbol('X')"><span class="x-mark">X</span></button>
+            <button id="choose-o" class="toggle-btn" onclick="selectSymbol('O')"><span class="o-mark">O</span></button>
+          </div>
+        </div>
+
+        <div class="symbol-selection" style="margin-top: 5px;">
+          <label>Grid Size (🔥 Rare):</label>
+          <div class="toggle-container">
+            <button id="grid-3" class="toggle-btn active" onclick="setGridSize(3)">3x3</button>
+            <button id="grid-4" class="toggle-btn" onclick="setGridSize(4)">4x4</button>
+            <button id="grid-5" class="toggle-btn" onclick="setGridSize(5)">5x5</button>
+          </div>
+        </div>
+
+        <button class="btn-white mt-auto" onclick="startGame()">Start Game</button>
+      </div>
+    </div>
+
+    <div id="game-screen" class="screen hidden">
+      <div class="top-bar">
+        <button class="icon-btn" onclick="showScreen('home-screen')">🏠</button>
+        <span id="game-mode-text">Easy Mode</span>
+        <div style="width: 40px;"></div>
+      </div>
+
+      <div class="scoreboard">
+        <div class="score-card" id="p1-score-card">
+          <span class="symbol" id="p1-symbol-display">O</span>
+          <div class="score-text">
+            <span id="p1-name-display">You</span> : <span id="p1-score">0</span>
+          </div>
+        </div>
+        <div class="score-card" id="p2-score-card">
+          <span class="symbol" id="p2-symbol-display">X</span>
+          <div class="score-text">
+            <span id="p2-name-display">Bot</span> : <span id="p2-score">0</span>
+          </div>
+        </div>
+      </div>
+
+      <h2 id="turn-indicator">Your Turn</h2>
+
+      <div class="board-container">
+        <div class="board" id="game-board"></div>
+      </div>
+
+      <div class="action-buttons">
+        <button class="btn-white" onclick="resetBoard()">
+          <span class="icon">↺</span> Reset Game
+        </button>
+        <button class="btn-gradient" onclick="showScreen('rules-screen')">Game Rules</button>
+      </div>
+    </div>
+
+    <div id="about-screen" class="screen hidden">
+      <button class="icon-btn back-btn" onclick="showScreen('home-screen')">←</button>
+      <h2>About Developer</h2>
+      
+      <div class="about-card">
+        <div class="logo-icon" style="margin: 0 auto 15px; width: 60px; height: 60px; font-size: 28px;">
+          <span class="x-mark" style="top: 0; left: 0;">S</span>
+        </div>
+        <h3 class="win-text-glow" style="margin-bottom: 5px; font-family: 'Orbitron', sans-serif;">Suman</h3>
+        <p style="color: #81c784; font-weight: 800; font-size: 14px; margin-bottom: 15px;">2nd PUC Student & Developer</p>
+        
+        <p style="color: #a5b4d1; font-size: 14px; line-height: 1.6; margin-bottom: 15px;">
+          Hey! I’m Suman 💻
+I enjoy creating interactive web apps and games.
+Currently exploring frontend development and AI tools.
+Building projects one step at a time 🔥
+        </p>
+        <p style="color: #a5b4d1; font-size: 14px; line-height: 1.6;">
+          Suman 🚀
+Building cool things on the web.
+Learning. Creating. Improving.
+click instagram id to through my instagram account
+        </p>
+      </div>
+    </div>
+
+    <div id="rules-screen" class="screen hidden">
+      <button class="icon-btn back-btn" onclick="showScreen('game-screen')">←</button>
+      <h2 style="text-align: left;">Game Rules</h2>
+      
+      <div class="rules-list">
+        
+        <div class="rule-item">
+          <div class="rule-left">
+            <div class="rule-icon">🏆</div>
+            <div class="rule-info">
+              <h4>WIN</h4>
+              <p>Get 3 marks in a row.<br>Player wins. Game ends.</p>
+            </div>
+          </div>
+          <div class="mini-board">
+            <div class="mini-cell o-mark">O</div><div class="mini-cell o-mark">O</div><div class="mini-cell x-mark" style="background: #81c784; color: #1e2538;">X</div>
+            <div class="mini-cell"></div><div class="mini-cell x-mark">X</div><div class="mini-cell"></div>
+            <div class="mini-cell x-mark" style="background: #81c784; color: #1e2538;">X</div><div class="mini-cell"></div><div class="mini-cell"></div>
+          </div>
+        </div>
+
+        <div class="rule-item">
+          <div class="rule-left">
+            <div class="rule-icon">👎</div>
+            <div class="rule-info">
+              <h4>DEFEAT</h4>
+              <p>Opponent gets 3 in a row.<br>Player loses. Game ends.</p>
+            </div>
+          </div>
+          <div class="mini-board">
+            <div class="mini-cell o-mark" style="background: #e57373; color: #1e2538;">O</div><div class="mini-cell"></div><div class="mini-cell"></div>
+            <div class="mini-cell o-mark" style="background: #e57373; color: #1e2538;">O</div><div class="mini-cell x-mark">X</div><div class="mini-cell x-mark">X</div>
+            <div class="mini-cell o-mark" style="background: #e57373; color: #1e2538;">O</div><div class="mini-cell"></div><div class="mini-cell"></div>
+          </div>
+        </div>
+
+        <div class="rule-item">
+          <div class="rule-left">
+            <div class="rule-icon">🤝</div>
+            <div class="rule-info">
+              <h4 style="color: #a5b4d1;">DRAW</h4>
+              <p>Board full, no 3 in a row.<br>No winner. Game ends.</p>
+            </div>
+          </div>
+          <div class="mini-board">
+            <div class="mini-cell x-mark">X</div><div class="mini-cell x-mark">X</div><div class="mini-cell o-mark">O</div>
+            <div class="mini-cell o-mark">O</div><div class="mini-cell x-mark">X</div><div class="mini-cell x-mark">X</div>
+            <div class="mini-cell x-mark">X</div><div class="mini-cell o-mark">O</div><div class="mini-cell o-mark">O</div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+    <div id="win-modal" class="modal">
+      <div class="modal-content">
+        <div class="modal-icon-container" id="modal-icon">🏆</div>
+        <h2 id="winner-text" class="win-text-glow">Player Wins!</h2>
+        <button class="btn-gradient popup-btn" onclick="closeModalAndReset()">Play Again</button>
+      </div>
+    </div>
+
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
